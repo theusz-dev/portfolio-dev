@@ -98,7 +98,7 @@ export function Dunes({ colors, count }: { colors: string[]; count: number }) {
       <g mask="url(#prism-dune-mask)">
         <g className={s.rays} filter="url(#prism-dust)">
           {targets.map((target, i) => (
-            <path key={i} fill={colors[i % colors.length]} d={dunePath(target)} />
+            <path key={i} style={{ fill: colors[i % colors.length] }} d={dunePath(target)} />
           ))}
         </g>
       </g>

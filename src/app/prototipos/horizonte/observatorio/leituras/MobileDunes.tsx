@@ -176,17 +176,17 @@ export function MobileDunes({ colors }: { colors: string[] }) {
         </filter>
         {/* the feeder carries white light that warms into the first category's colour */}
         <linearGradient id="mobile-feeder" gradientUnits="userSpaceOnUse" x1={exit.x} y1={exit.y} x2={join.x} y2={join.y}>
-          <stop offset="0" stopColor="#f4f4f4" />
-          <stop offset="1" stopColor={colors[0]} />
+          <stop offset="0" style={{ stopColor: "var(--prism-beam)" }} />
+          <stop offset="1" style={{ stopColor: colors[0] }} />
         </linearGradient>
         {/* down the river, each category's colour arrives where its branch leaves */}
         <linearGradient id="mobile-river" gradientUnits="userSpaceOnUse" x1="0" y1={join.y} x2="0" y2={riverEnd}>
-          <stop offset="0" stopColor={colors[0]} />
+          <stop offset="0" style={{ stopColor: colors[0] }} />
           {branches.map((b, i) => (
             <stop
               key={i}
               offset={Math.min(1, Math.max(0, (Math.max(b.y - 66, join.y + 18) - join.y) / (riverEnd - join.y)))}
-              stopColor={colors[i % colors.length]}
+              style={{ stopColor: colors[i % colors.length] }}
             />
           ))}
         </linearGradient>
@@ -206,7 +206,7 @@ export function MobileDunes({ colors }: { colors: string[] }) {
         <path d={river} fill="url(#mobile-river)" />
         <g mask="url(#mobile-dune-mask)">
           {branches.map((branch, i) => (
-            <path key={i} fill={colors[i % colors.length]} d={branchPath(branch, join.y)} />
+            <path key={i} style={{ fill: colors[i % colors.length] }} d={branchPath(branch, join.y)} />
           ))}
         </g>
       </g>

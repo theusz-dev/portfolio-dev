@@ -1,0 +1,46 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.button:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+.button svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* The icon swaps with the theme in CSS so nothing jumps before hydration. */
+.sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme="light"])) .moon {
+    display: none;
+  }
+  :global(html:not([data-theme="light"])) .sun {
+    display: block;
+  }
+}
+
+:global(html[data-theme="dark"]) .moon {
+  display: none;
+}
+
+:global(html[data-theme="dark"]) .sun {
+  display: block;
+}

@@ -41,7 +41,7 @@ function TechIcon({ name }: { name: string }) {
 
 // Spectrum colour for each row: the prism splits the beam and every category
 // keeps its own ray colour (also used to tint the skill tokens).
-const rayColors = ["#ecc196", "#e7d39f", "#d2ddb1", "#b8d8cc", "#b3c9e3", "#cabbe2"];
+const rayColors = ["var(--ray-0)", "var(--ray-1)", "var(--ray-2)", "var(--ray-3)", "var(--ray-4)", "var(--ray-5)"];
 
 // Prism geometry (own viewBox 0 0 260 240, never stretched). E is where the
 // beam leaves the glass; CSS places E on the rays' origin (210, 220 of 400×420).
@@ -83,58 +83,58 @@ function Glass() {
     <svg className={s.glass} viewBox="0 0 260 240" aria-hidden="true" focusable="false" data-glass>
       <defs>
         <linearGradient id="glass-front" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#dfdfdf" stopOpacity=".34" />
-          <stop offset=".3" stopColor="#676767" stopOpacity=".26" />
-          <stop offset=".62" stopColor="#1d1e1f" stopOpacity=".5" />
-          <stop offset="1" stopColor="#8e8e8e" stopOpacity=".42" />
+          <stop offset="0" style={{ stopColor: "var(--prism-front-0)", stopOpacity: "var(--prism-front-0-op)" }} />
+          <stop offset=".3" style={{ stopColor: "var(--prism-front-1)", stopOpacity: "var(--prism-front-1-op)" }} />
+          <stop offset=".62" style={{ stopColor: "var(--prism-front-2)", stopOpacity: "var(--prism-front-2-op)" }} />
+          <stop offset="1" style={{ stopColor: "var(--prism-front-3)", stopOpacity: "var(--prism-front-3-op)" }} />
         </linearGradient>
         <linearGradient id="glass-side" x1="0" y1="0" x2="1" y2=".4">
-          <stop offset="0" stopColor="#ededed" stopOpacity=".46" />
-          <stop offset=".45" stopColor="#7f7f7f" stopOpacity=".28" />
-          <stop offset="1" stopColor="#2a2724" stopOpacity=".55" />
+          <stop offset="0" style={{ stopColor: "var(--prism-side-0)", stopOpacity: "var(--prism-side-0-op)" }} />
+          <stop offset=".45" style={{ stopColor: "var(--prism-side-1)", stopOpacity: "var(--prism-side-1-op)" }} />
+          <stop offset="1" style={{ stopColor: "var(--prism-side-2)", stopOpacity: "var(--prism-side-2-op)" }} />
         </linearGradient>
         <linearGradient id="glass-edge" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f8f8f8" />
-          <stop offset=".55" stopColor="#b5b5b5" stopOpacity=".75" />
-          <stop offset="1" stopColor="#676767" stopOpacity=".55" />
+          <stop offset="0" style={{ stopColor: "var(--prism-edge-0)", stopOpacity: "var(--prism-edge-0-op)" }} />
+          <stop offset=".55" style={{ stopColor: "var(--prism-edge-1)", stopOpacity: "var(--prism-edge-1-op)" }} />
+          <stop offset="1" style={{ stopColor: "var(--prism-edge-2)", stopOpacity: "var(--prism-edge-2-op)" }} />
         </linearGradient>
         <linearGradient id="glass-beam-in" x1="0" x2="1">
-          <stop offset="0" stopColor="#ebebeb" stopOpacity="0" />
-          <stop offset=".75" stopColor="#ebebeb" stopOpacity=".5" />
-          <stop offset="1" stopColor="#f6f6f6" stopOpacity=".95" />
+          <stop offset="0" style={{ stopColor: "var(--prism-beam-mid)", stopOpacity: 0 }} />
+          <stop offset=".75" style={{ stopColor: "var(--prism-beam-mid)", stopOpacity: 0.5 }} />
+          <stop offset="1" style={{ stopColor: "var(--prism-beam)", stopOpacity: "var(--prism-beam-op)" }} />
         </linearGradient>
         <linearGradient id="glass-sweep" x1="0" x2="1">
           <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset=".5" stopColor="#f9f9f9" stopOpacity=".22" />
+          <stop offset=".5" style={{ stopColor: "var(--prism-sweep)", stopOpacity: "var(--prism-sweep-op)" }} />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="glass-shaft" gradientUnits="userSpaceOnUse" x1={S.x} y1={S.y} x2={IN.x} y2={IN.y}>
-          <stop offset=".1" stopColor="#e8e8e8" stopOpacity="0" />
-          <stop offset=".45" stopColor="#e8e8e8" stopOpacity=".1" />
-          <stop offset=".8" stopColor="#ebebeb" stopOpacity=".18" />
-          <stop offset="1" stopColor="#f4f4f4" stopOpacity=".4" />
+          <stop offset=".1" style={{ stopColor: "var(--prism-beam-mid)", stopOpacity: 0 }} />
+          <stop offset=".45" style={{ stopColor: "var(--prism-beam-mid)", stopOpacity: "var(--prism-shaft-a)" }} />
+          <stop offset=".8" style={{ stopColor: "var(--prism-beam-mid)", stopOpacity: "var(--prism-shaft-b)" }} />
+          <stop offset="1" style={{ stopColor: "var(--prism-beam)", stopOpacity: "var(--prism-shaft-c)" }} />
         </linearGradient>
         <radialGradient id="glass-glow">
-          <stop offset="0" stopColor="#f4f4f4" stopOpacity=".55" />
-          <stop offset=".3" stopColor="#d1d1d1" stopOpacity=".2" />
-          <stop offset="1" stopColor="#a6a6a6" stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: "var(--prism-glow-0)", stopOpacity: "var(--prism-glow-0-op)" }} />
+          <stop offset=".3" style={{ stopColor: "var(--prism-glow-1)", stopOpacity: "var(--prism-glow-1-op)" }} />
+          <stop offset="1" style={{ stopColor: "var(--prism-glow-2)", stopOpacity: 0 }} />
         </radialGradient>
         <radialGradient id="glass-caustic">
-          <stop offset="0" stopColor="#dbdbdb" stopOpacity=".38" />
-          <stop offset="1" stopColor="#dbdbdb" stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: "var(--prism-caustic)", stopOpacity: "var(--prism-caustic-op)" }} />
+          <stop offset="1" style={{ stopColor: "var(--prism-caustic)", stopOpacity: 0 }} />
         </radialGradient>
         <radialGradient id="glass-exit" cx="150" cy="124" r="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#f2f2f2" stopOpacity=".42" />
-          <stop offset="1" stopColor="#f2f2f2" stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: "var(--prism-exit)", stopOpacity: "var(--prism-exit-op)" }} />
+          <stop offset="1" style={{ stopColor: "var(--prism-exit)", stopOpacity: 0 }} />
         </radialGradient>
         <linearGradient id="glass-inner" x1="0" y1="1" x2=".6" y2="0">
           <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset=".55" stopColor="#ebebeb" stopOpacity=".16" />
+          <stop offset=".55" style={{ stopColor: "var(--prism-inner)", stopOpacity: "var(--prism-inner-op)" }} />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="glass-fan" x1="0" y1="0" x2="0" y2="1">
           {rayColors.map((color, i) => (
-            <stop key={color} offset={i / (rayColors.length - 1)} stopColor={color} />
+            <stop key={color} offset={i / (rayColors.length - 1)} style={{ stopColor: color }} />
           ))}
         </linearGradient>
         <linearGradient id="glass-fan-alpha" x1="150" x2="240" y1="0" y2="0" gradientUnits="userSpaceOnUse">
@@ -160,14 +160,14 @@ function Glass() {
       </defs>
 
       {/* contact shadow and the warm caustic thrown on the "floor" */}
-      <ellipse cx="108" cy="216" rx="92" ry="9" fill="#000" opacity=".55" filter="url(#glass-soft)" />
+      <ellipse cx="108" cy="216" rx="92" ry="9" fill="#000" style={{ opacity: "var(--prism-floor-opacity)" }} filter="url(#glass-soft)" />
       <ellipse className={s.caustic} cx="214" cy="214" rx="34" ry="5" fill="url(#glass-caustic)" />
 
       {/* desktop: light arriving from off-screen — a faint volumetric shaft with
           suspended dust, one aligned core beam and a pulse that travels into the glass */}
       <g className={s.beamDesk}>
         <polygon points={SHAFT} fill="url(#glass-shaft)" filter="url(#glass-haze)" />
-        <path d={`M${pt(S)} L${pt(IN)}`} stroke="#f4f4f4" strokeWidth="5" opacity=".14" fill="none" filter="url(#glass-soft)" />
+        <path d={`M${pt(S)} L${pt(IN)}`} style={{ stroke: "var(--prism-beam)" }} strokeWidth="5" opacity=".14" fill="none" filter="url(#glass-soft)" />
         <path d={`M${pt(S)} L${pt(IN)}`} stroke="url(#glass-beam-in)" strokeWidth="1.3" fill="none" />
         <g className={s.motes}>
           {MOTES.map((m, i) => (
@@ -176,22 +176,21 @@ function Glass() {
               cx={m.x}
               cy={m.y}
               r={m.r}
-              fill="#f6f6f6"
-              style={{ "--dx": `${DIR.x * 70}px`, "--dy": `${DIR.y * 70}px`, animationDuration: `${m.dur}s`, animationDelay: `${m.delay}s` } as CSSProperties}
+              style={{ "--dx": `${DIR.x * 70}px`, "--dy": `${DIR.y * 70}px`, fill: "var(--prism-beam)", animationDuration: `${m.dur}s`, animationDelay: `${m.delay}s` } as CSSProperties}
             />
           ))}
         </g>
-        <path className={s.pulse} d={`M${pt(S)} L${pt(IN)}`} pathLength={1} stroke="#fafafa" strokeWidth="2.4" strokeLinecap="round" fill="none" filter="url(#glass-bloom)" />
+        <path className={s.pulse} d={`M${pt(S)} L${pt(IN)}`} pathLength={1} style={{ stroke: "var(--prism-beam-bright)" }} strokeWidth="2.4" strokeLinecap="round" fill="none" filter="url(#glass-bloom)" />
       </g>
 
       {/* phones: the original incoming beam */}
       <g className={`${s.beamIn} ${s.beamPhone}`}>
         <path d={`M-460 176 L${P_IN}`} stroke="url(#glass-beam-in)" strokeWidth="1.3" fill="none" />
-        <path d={`M-120 158 L${P_IN}`} stroke="#f4f4f4" strokeWidth="4" opacity=".1" fill="none" filter="url(#glass-soft)" />
+        <path d={`M-120 158 L${P_IN}`} style={{ stroke: "var(--prism-beam)" }} strokeWidth="4" opacity=".1" fill="none" filter="url(#glass-soft)" />
       </g>
 
       {/* hidden back edges seen through the glass */}
-      <path d={`M${B} L${B2} L${A2} M${B2} L${C2}`} fill="none" stroke="#d1d1d1" strokeWidth=".6" opacity=".16" />
+      <path d={`M${B} L${B2} L${A2} M${B2} L${C2}`} fill="none" style={{ stroke: "var(--prism-back-edge)" }} strokeWidth=".6" opacity=".16" />
 
       {/* faces */}
       <polygon points={`${A} ${A2} ${C2} ${C}`} fill="url(#glass-side)" />
@@ -200,12 +199,12 @@ function Glass() {
       {/* internal reflection: a fainter triangle seen through the body */}
       <polygon points="92,58 132,196 50,186" fill="url(#glass-inner)" />
       {/* bevel: a second, inset line along each edge gives the glass thickness */}
-      <path d="M95 33 L41 194 M101 34 L143 205 M45 196 L141 208 M138 22 L183 196" fill="none" stroke="#e2e2e2" strokeWidth=".5" opacity=".3" />
+      <path d="M95 33 L41 194 M101 34 L143 205 M45 196 L141 208 M138 22 L183 196" fill="none" style={{ stroke: "var(--prism-bevel)" }} strokeWidth=".5" opacity=".3" />
 
       {/* light travelling inside the glass */}
       <g className={s.beamInside}>
-        <path d={`M${P_IN} Q105 132 ${E}`} stroke="#f2f2f2" strokeWidth="7" opacity=".16" fill="none" filter="url(#glass-soft)" />
-        <path d={`M${P_IN} Q105 132 ${E}`} stroke="#f7f7f7" strokeWidth="1.2" fill="none" />
+        <path d={`M${P_IN} Q105 132 ${E}`} style={{ stroke: "var(--prism-beam)" }} strokeWidth="7" opacity=".16" fill="none" filter="url(#glass-soft)" />
+        <path d={`M${P_IN} Q105 132 ${E}`} style={{ stroke: "var(--prism-beam-bright)" }} strokeWidth="1.2" fill="none" />
       </g>
 
       {/* a slow highlight sweeping across the front face */}
@@ -214,15 +213,15 @@ function Glass() {
       </g>
 
       {/* edges: bloom underneath, crisp line on top (brighter where light hits) */}
-      <g filter="url(#glass-bloom)" opacity=".55">
-        <path d={`M${B} L${A} L${C} M${A} L${A2} L${C2} L${C}`} fill="none" stroke="#f5f5f5" strokeWidth="1.6" />
+      <g filter="url(#glass-bloom)" style={{ opacity: "var(--prism-bloom-op)" }}>
+        <path d={`M${B} L${A} L${C} M${A} L${A2} L${C2} L${C}`} fill="none" style={{ stroke: "var(--prism-bloom-stroke)" }} strokeWidth="1.6" />
       </g>
       <path d={`M${B} L${A} L${C} Z M${A} L${A2} L${C2} L${C}`} fill="none" stroke="url(#glass-edge)" strokeWidth=".9" strokeLinejoin="round" />
 
       {/* specular glints on the apex and along the lit edge */}
-      <path d="M97 30 L112 86" stroke="#fafafa" strokeWidth="1.4" strokeLinecap="round" opacity=".85" />
-      <path d="M136 20 L150 70" stroke="#fafafa" strokeWidth="1" strokeLinecap="round" opacity=".5" />
-      <circle cx="96" cy="24" r="1.6" fill="#fafafa" />
+      <path d="M97 30 L112 86" style={{ stroke: "var(--prism-specular)" }} strokeWidth="1.4" strokeLinecap="round" opacity=".85" />
+      <path d="M136 20 L150 70" style={{ stroke: "var(--prism-specular)" }} strokeWidth="1" strokeLinecap="round" opacity=".5" />
+      <circle cx="96" cy="24" r="1.6" style={{ fill: "var(--prism-specular)" }} />
 
       {/* dispersion: a soft, edgeless fan of spectrum light that melts into the dust */}
       <g className={s.spectrum} mask="url(#glass-fan-fade)" filter="url(#glass-haze)">
@@ -230,7 +229,7 @@ function Glass() {
       </g>
       <g className={s.glint}>
         <circle cx="150" cy="124" r="26" fill="url(#glass-glow)" />
-        <circle cx="150" cy="124" r="1.8" fill="#f8f8f8" />
+        <circle cx="150" cy="124" r="1.8" style={{ fill: "var(--prism-beam-bright)" }} />
       </g>
     </svg>
   );

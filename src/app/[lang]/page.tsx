@@ -42,10 +42,11 @@ export default async function Home(props: Props) {
   const lang = await langFrom(props);
   return (
     <>
-      <main className={`${theme.theme} ${fontVariables} ${newsreader.variable} ${meridiano.meridiano}`}>
+      <main data-portfolio="" className={`${theme.theme} ${theme.adaptive} ${fontVariables} ${newsreader.variable} ${meridiano.meridiano}`}>
         <HorizonteHero
           lang={lang}
           languageSwitch
+          themeSwitch
           projectId="projetos"
           sectionLinks={{ experience: "#experiencia", skills: "#habilidades", ai: "#ia", contact: "#contato" }}
         />

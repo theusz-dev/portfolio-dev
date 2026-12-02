@@ -5,6 +5,7 @@ import { href, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { LanguageSwitch } from "@/i18n/LanguageSwitch";
 import { Rich } from "@/i18n/Rich";
+import { ThemeButton } from "../../../_components/ThemeButton";
 import { Carousel } from "./Carousel";
 import { ProjectLinks, projectHref, toList } from "./ProjectLinks";
 import p from "./project-page.module.css";
@@ -42,6 +43,7 @@ export function ProjectDetail({ lang, project, number, previous, next }: Props) 
         </Link>
         <div className={p.topbarEnd}>
           <LanguageSwitch className={p.language} lang={lang} label={dict.language.label} names={dict.language.names} />
+          <ThemeButton labels={dict.theme} />
           <Link href={href(lang)} className={p.brand}>
             {profile.shortName}
           </Link>

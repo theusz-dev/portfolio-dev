@@ -2,11 +2,191 @@
 @property --rim { syntax: "<percentage>"; inherits: false; initial-value: 42%; }
 
 .section {
+  --ray-0: #ecc196;
+  --ray-1: #e7d39f;
+  --ray-2: #d2ddb1;
+  --ray-3: #b8d8cc;
+  --ray-4: #b3c9e3;
+  --ray-5: #cabbe2;
+  --skill-base: color-mix(in srgb, var(--frame) 91%, transparent);
+  --skill-icon-bg: var(--frame);
+  --skill-icon-bg-lo: var(--frame-lo);
+  --skill-name-shadow: 0 1px 2px #000c;
+  --prism-drop: #0009;
+  --prism-floor-opacity: 0.55;
+  --prism-front-0: #dfdfdf;
+  --prism-front-0-op: 0.34;
+  --prism-front-1: #676767;
+  --prism-front-1-op: 0.26;
+  --prism-front-2: #1d1e1f;
+  --prism-front-2-op: 0.5;
+  --prism-front-3: #8e8e8e;
+  --prism-front-3-op: 0.42;
+  --prism-side-0: #ededed;
+  --prism-side-0-op: 0.46;
+  --prism-side-1: #7f7f7f;
+  --prism-side-1-op: 0.28;
+  --prism-side-2: #2a2724;
+  --prism-side-2-op: 0.55;
+  --prism-edge-0: #f8f8f8;
+  --prism-edge-0-op: 1;
+  --prism-edge-1: #b5b5b5;
+  --prism-edge-1-op: 0.75;
+  --prism-edge-2: #676767;
+  --prism-edge-2-op: 0.55;
+  --prism-beam: #f4f4f4;
+  --prism-beam-mid: #ebebeb;
+  --prism-beam-bright: #fafafa;
+  --prism-beam-op: 0.95;
+  --prism-shaft-a: 0.1;
+  --prism-shaft-b: 0.18;
+  --prism-shaft-c: 0.4;
+  --prism-glow-0: #f4f4f4;
+  --prism-glow-0-op: 0.55;
+  --prism-glow-1: #d1d1d1;
+  --prism-glow-1-op: 0.2;
+  --prism-glow-2: #a6a6a6;
+  --prism-caustic: #dbdbdb;
+  --prism-caustic-op: 0.38;
+  --prism-exit: #f2f2f2;
+  --prism-exit-op: 0.42;
+  --prism-sweep: #f9f9f9;
+  --prism-sweep-op: 0.22;
+  --prism-inner: #ebebeb;
+  --prism-inner-op: 0.16;
+  --prism-back-edge: #d1d1d1;
+  --prism-bevel: #e2e2e2;
+  --prism-bloom-stroke: #f5f5f5;
+  --prism-bloom-op: 0.55;
+  --prism-specular: #fafafa;
+
   display: grid;
   grid-template-columns: minmax(230px, .53fr) minmax(0, 1fr);
   max-width: 1340px;
   margin-inline: auto;
   padding: clamp(42px, 5.8vw, 84px) clamp(16px, 3.8vw, 54px);
+}
+
+@media (prefers-color-scheme: light) {
+  :global(html:not([data-theme="dark"])) :global([data-portfolio]) .section {
+    --ray-0: #b86b27;
+    --ray-1: #9a781c;
+    --ray-2: #557a34;
+    --ray-3: #297a66;
+    --ray-4: #34629a;
+    --ray-5: #6e4e9b;
+    --skill-base: rgb(255 255 255 / 0.92);
+    --skill-icon-bg: #ffffff;
+    --skill-icon-bg-lo: #f0f0ec;
+    --skill-name-shadow: none;
+    --prism-drop: rgb(0 0 0 / 0.14);
+    --prism-floor-opacity: 0.15;
+    --prism-front-0: #ffffff;
+    --prism-front-0-op: 0.78;
+    --prism-front-1: #c6cad2;
+    --prism-front-1-op: 0.42;
+    --prism-front-2: #8a8f9a;
+    --prism-front-2-op: 0.24;
+    --prism-front-3: #d8dce4;
+    --prism-front-3-op: 0.58;
+    --prism-side-0: #ffffff;
+    --prism-side-0-op: 0.65;
+    --prism-side-1: #adb2bc;
+    --prism-side-1-op: 0.36;
+    --prism-side-2: #52565f;
+    --prism-side-2-op: 0.3;
+    --prism-edge-0: #1e2024;
+    --prism-edge-0-op: 0.78;
+    --prism-edge-1: #5a5d66;
+    --prism-edge-1-op: 0.58;
+    --prism-edge-2: #8a8d96;
+    --prism-edge-2-op: 0.42;
+    --prism-beam: #1c1d21;
+    --prism-beam-mid: #2c2e35;
+    --prism-beam-bright: #121214;
+    --prism-beam-op: 0.85;
+    --prism-shaft-a: 0.045;
+    --prism-shaft-b: 0.09;
+    --prism-shaft-c: 0.18;
+    --prism-glow-0: #1c1d21;
+    --prism-glow-0-op: 0.22;
+    --prism-glow-1: #555760;
+    --prism-glow-1-op: 0.08;
+    --prism-glow-2: #888a92;
+    --prism-caustic: #5a5d66;
+    --prism-caustic-op: 0.14;
+    --prism-exit: #ffffff;
+    --prism-exit-op: 0.55;
+    --prism-sweep: #ffffff;
+    --prism-sweep-op: 0.58;
+    --prism-inner: #ffffff;
+    --prism-inner-op: 0.48;
+    --prism-back-edge: #62656e;
+    --prism-bevel: #52565f;
+    --prism-bloom-stroke: #ffffff;
+    --prism-bloom-op: 0.4;
+    --prism-specular: #ffffff;
+  }
+}
+
+:global(html[data-theme="light"]) :global([data-portfolio]) .section {
+  --ray-0: #b86b27;
+  --ray-1: #9a781c;
+  --ray-2: #557a34;
+  --ray-3: #297a66;
+  --ray-4: #34629a;
+  --ray-5: #6e4e9b;
+  --skill-base: rgb(255 255 255 / 0.92);
+  --skill-icon-bg: #ffffff;
+  --skill-icon-bg-lo: #f0f0ec;
+  --skill-name-shadow: none;
+  --prism-drop: rgb(0 0 0 / 0.14);
+  --prism-floor-opacity: 0.15;
+  --prism-front-0: #ffffff;
+  --prism-front-0-op: 0.78;
+  --prism-front-1: #c6cad2;
+  --prism-front-1-op: 0.42;
+  --prism-front-2: #8a8f9a;
+  --prism-front-2-op: 0.24;
+  --prism-front-3: #d8dce4;
+  --prism-front-3-op: 0.58;
+  --prism-side-0: #ffffff;
+  --prism-side-0-op: 0.65;
+  --prism-side-1: #adb2bc;
+  --prism-side-1-op: 0.36;
+  --prism-side-2: #52565f;
+  --prism-side-2-op: 0.3;
+  --prism-edge-0: #1e2024;
+  --prism-edge-0-op: 0.78;
+  --prism-edge-1: #5a5d66;
+  --prism-edge-1-op: 0.58;
+  --prism-edge-2: #8a8d96;
+  --prism-edge-2-op: 0.42;
+  --prism-beam: #1c1d21;
+  --prism-beam-mid: #2c2e35;
+  --prism-beam-bright: #121214;
+  --prism-beam-op: 0.85;
+  --prism-shaft-a: 0.045;
+  --prism-shaft-b: 0.09;
+  --prism-shaft-c: 0.18;
+  --prism-glow-0: #1c1d21;
+  --prism-glow-0-op: 0.22;
+  --prism-glow-1: #555760;
+  --prism-glow-1-op: 0.08;
+  --prism-glow-2: #888a92;
+  --prism-caustic: #5a5d66;
+  --prism-caustic-op: 0.14;
+  --prism-exit: #ffffff;
+  --prism-exit-op: 0.55;
+  --prism-sweep: #ffffff;
+  --prism-sweep-op: 0.58;
+  --prism-inner: #ffffff;
+  --prism-inner-op: 0.48;
+  --prism-back-edge: #62656e;
+  --prism-bevel: #52565f;
+  --prism-bloom-stroke: #ffffff;
+  --prism-bloom-op: 0.4;
+  --prism-specular: #ffffff;
 }
 .plate { position: relative; isolation: isolate; }
 .plate h2 {
@@ -44,7 +224,7 @@
   left: calc(52.5% - var(--pw) * 150 / 260);
   top: calc(52.38% - var(--pw) * 124 / 260);
   overflow: visible;
-  filter: drop-shadow(0 18px 30px #0009);
+  filter: drop-shadow(0 18px 30px var(--prism-drop));
 }
 .beamIn { animation: breathe 6s ease-in-out infinite; }
 
@@ -135,8 +315,8 @@
 .count {
   font-size: .62rem;
   letter-spacing: .08em;
-  color: var(--ray);
-  opacity: .7;
+  color: color-mix(in srgb, var(--ray) 82%, var(--ink));
+  opacity: .85;
 }
 .group ul {
   display: flex;
@@ -154,7 +334,7 @@
   padding: 4px 14px 4px 4px;
   border: 1px solid transparent;
   border-radius: 999px;
-  --base: color-mix(in srgb, var(--frame) 91%, transparent);
+  --base: var(--skill-base);
   background:
     linear-gradient(100deg, color-mix(in srgb, var(--ray) var(--glow), transparent), color-mix(in srgb, var(--ink) 2.4%, transparent) 75%) padding-box,
     linear-gradient(var(--base), var(--base)) padding-box,
@@ -172,7 +352,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--ray) 16%, var(--frame)), var(--frame-lo) 75%);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--ray) 16%, var(--skill-icon-bg)), var(--skill-icon-bg-lo) 75%);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ray) 26%, transparent);
   color: color-mix(in srgb, var(--ray) 78%, var(--ink));
   transition: color .35s ease, box-shadow .35s ease;
@@ -182,7 +362,7 @@
   font: 600 clamp(1.1rem, 1.28vw, 1.25rem)/1 var(--serif);
   letter-spacing: .018em;
   color: var(--ink);
-  text-shadow: 0 1px 2px #000c;
+  text-shadow: var(--skill-name-shadow);
   transform: translateY(-.04em);
 }
 @media all {
@@ -197,7 +377,7 @@
       linear-gradient(90deg, transparent 0, transparent 8%, color-mix(in srgb, var(--ray) var(--rim), transparent) 34%, color-mix(in srgb, var(--ink) 7.8%, transparent) 78%, color-mix(in srgb, var(--ink) 3.9%, transparent)) border-box;
   }
   .group li:first-child .icon {
-    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--ray) 30%, var(--frame)), color-mix(in srgb, var(--frame-lo) 80%, transparent) 75%);
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--ray) 30%, var(--skill-icon-bg)), color-mix(in srgb, var(--skill-icon-bg-lo) 80%, transparent) 75%);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ray) 18%, transparent);
   }
 }

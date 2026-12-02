@@ -108,6 +108,10 @@ export function useCanvasLoop(setup: Setup, draw: Draw) {
       if (!document.hidden) kick();
     };
 
+    const onThemeChange = () => {
+      if (visible) renderFrame(performance.now());
+    };
+
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(parent);
 
@@ -117,6 +121,11 @@ export function useCanvasLoop(setup: Setup, draw: Draw) {
     });
     intersection.observe(canvas);
 
+    const themeObserver = new MutationObserver(onThemeChange);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+    darkMedia.addEventListener("change", onThemeChange);
+
     window.addEventListener("pointermove", onPointer, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
     reduceMotion.addEventListener("change", onMotionChange);
@@ -125,6 +134,8 @@ export function useCanvasLoop(setup: Setup, draw: Draw) {
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       intersection.disconnect();
+      themeObserver.disconnect();
+      darkMedia.removeEventListener("change", onThemeChange);
       window.removeEventListener("pointermove", onPointer);
       document.removeEventListener("visibilitychange", onVisibility);
       reduceMotion.removeEventListener("change", onMotionChange);

@@ -1,5 +1,5 @@
 .hills {
-  filter: var(--image-filter);
+  filter: var(--dust-filter);
   position: relative;
   height: var(--dawn-height, clamp(88px, 10vw, 150px));
   margin: 12px 0 0;

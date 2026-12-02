@@ -61,13 +61,14 @@
   border: 1px solid var(--line);
   border-radius: 18px;
   background: linear-gradient(180deg, var(--panel-hi), var(--panel-lo) 70%);
+  box-shadow: var(--card-shadow);
   transition: border-color .35s ease, transform .35s ease, box-shadow .35s ease;
 }
 .card:hover,
 .card:focus-within {
   border-color: var(--line-strong);
   transform: translateY(-3px);
-  box-shadow: 0 24px 60px rgb(0 0 0 / .55), 0 0 0 1px rgb(var(--light-rgb) / .04);
+  box-shadow: var(--card-shadow-hover);
 }
 .card:has(.cardOpen:focus-visible) {
   outline: 1px solid var(--ink);
@@ -81,8 +82,8 @@
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(80% 70% at 50% 110%, rgb(var(--light-rgb) / .08), transparent 70%),
-    #050505;
+    radial-gradient(80% 70% at 50% 110%, var(--media-glow), transparent 70%),
+    var(--media-bg);
 }
 .coverItem {
   position: absolute;
@@ -116,7 +117,7 @@
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: 12px;
-  box-shadow: 0 18px 40px rgb(0 0 0 / .6);
+  box-shadow: var(--phone-shadow);
 }
 .coverScreens .coverItem:nth-child(2) {
   height: 90%;
@@ -269,8 +270,8 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   background:
-    radial-gradient(70% 60% at 50% 100%, rgb(var(--light-rgb) / .06), transparent 70%),
-    #030303;
+    radial-gradient(70% 60% at 50% 100%, var(--media-glow), transparent 70%),
+    var(--stage-bg);
   touch-action: pan-y;
 }
 .slide {
@@ -297,7 +298,8 @@ video.slideMedia { background: #000; }
   height: 44px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: rgb(0 0 0 / .55);
+  background: var(--overlay-bg);
+  backdrop-filter: blur(8px);
   color: var(--ink);
   font: 400 1rem/1 var(--mono);
   cursor: pointer;
@@ -306,7 +308,7 @@ video.slideMedia { background: #000; }
 }
 .arrow:hover {
   border-color: var(--ink);
-  background: rgb(0 0 0 / .8);
+  background: var(--overlay-bg-hover);
 }
 .arrowPrev { left: 14px; }
 .arrowNext { right: 14px; }
@@ -317,7 +319,8 @@ video.slideMedia { background: #000; }
   bottom: 14px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgb(0 0 0 / .6);
+  background: var(--overlay-bg);
+  backdrop-filter: blur(8px);
   font: 400 .66rem/1.4 var(--mono);
   letter-spacing: .14em;
   color: var(--ink-soft);
@@ -346,7 +349,7 @@ video.slideMedia { background: #000; }
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #050505;
+  background: var(--media-bg);
   opacity: .45;
   cursor: pointer;
   transition: opacity .3s ease, border-color .3s ease;

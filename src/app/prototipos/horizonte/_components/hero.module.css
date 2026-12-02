@@ -12,8 +12,8 @@
   border-radius: 28px;
   background: radial-gradient(90% 60% at 50% 30%, var(--frame-hi) 0%, var(--frame) 60%, var(--frame-lo) 100%);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.05),
-    0 40px 120px rgba(0, 0, 0, 0.6);
+    0 0 0 1px var(--frame-border),
+    var(--frame-shadow);
 }
 
 .canvas {
@@ -32,10 +32,7 @@
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: var(--light);
-  box-shadow:
-    0 0 18px 6px rgb(var(--light-rgb) / 0.55),
-    0 0 90px 40px rgb(var(--light-rgb) / 0.08),
-    0 0 220px 120px rgb(var(--light-rgb) / 0.04);
+  box-shadow: var(--moon-shadow);
 }
 
 /* The moon's outer halo breathes slowly (opacity and scale only, so it stays on the compositor). */
@@ -44,7 +41,7 @@
   position: absolute;
   inset: -70px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(var(--light-rgb) / 0.1) 0%, rgb(var(--light-rgb) / 0) 65%);
+  background: radial-gradient(circle, rgb(var(--light-rgb) / var(--moon-halo-opacity)) 0%, rgb(var(--light-rgb) / 0) 65%);
   animation: moon-breath 9s ease-in-out infinite;
   pointer-events: none;
 }
@@ -73,7 +70,7 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(120% 80% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    radial-gradient(120% 80% at 50% 45%, transparent 55%, var(--vignette-edge) 100%),
     linear-gradient(to bottom, transparent 70%, rgb(var(--bg-rgb) / 0.7));
 }
 
@@ -189,7 +186,7 @@
   min-height: 52px;
   padding: 0 2.2em;
   backdrop-filter: blur(6px);
-  background: rgb(var(--bg-rgb) / 0.25);
+  background: var(--ghost-bg);
 }
 
 .ghost:hover {
@@ -233,7 +230,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 22px rgb(var(--light-rgb) / 0.28));
+  filter: drop-shadow(0 0 22px var(--title-glow));
 }
 
 .word {
@@ -332,16 +329,24 @@
 
   .topbar {
     top: 18px;
+    gap: 8px;
+  }
+
+  .actions {
+    gap: 8px;
   }
 
   .mark {
     font-size: 0.8rem;
+    white-space: nowrap;
   }
 
   .pill {
     min-height: 36px;
-    padding: 0 1.1em;
-    font-size: 0.66rem;
+    padding: 0 1em;
+    font-size: 0.64rem;
+    letter-spacing: 0.11em;
+    white-space: nowrap;
   }
 
   .center {
@@ -394,5 +399,23 @@
 
   .where {
     display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .topbar,
+  .bottombar {
+    left: 16px;
+    right: 16px;
+  }
+
+  .actions {
+    gap: 4px;
+  }
+
+  .pill {
+    padding: 0 0.9em;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
   }
 }

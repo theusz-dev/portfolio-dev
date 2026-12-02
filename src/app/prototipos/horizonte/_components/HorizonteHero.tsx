@@ -3,6 +3,7 @@ import { getProfile } from "@/content/portfolio";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { LanguageSwitch } from "@/i18n/LanguageSwitch";
+import { ThemeButton } from "./ThemeButton";
 import s from "./hero.module.css";
 
 export function SmallCaps({ word, className }: { word: string; className?: string }) {
@@ -23,6 +24,7 @@ export function HorizonteHero({
   sectionLinks,
   lang = "pt",
   languageSwitch = false,
+  themeSwitch = false,
 }: {
   aboutId?: string;
   projectId?: string;
@@ -30,6 +32,8 @@ export function HorizonteHero({
   lang?: Locale;
   /** Show PT / EN (only on the real site; the prototypes are Portuguese only). */
   languageSwitch?: boolean;
+  /** Show light / dark toggle (only on the real site; the prototypes stay dark). */
+  themeSwitch?: boolean;
 }) {
   const profile = getProfile(lang);
   const t = getDictionary(lang);
@@ -56,6 +60,7 @@ export function HorizonteHero({
             {languageSwitch && (
               <LanguageSwitch className={s.language} lang={lang} label={t.language.label} names={t.language.names} />
             )}
+            {themeSwitch && <ThemeButton labels={t.theme} />}
             <a className={s.pill} href={`mailto:${profile.email}`}>
               {profile.ctaContact}
             </a>

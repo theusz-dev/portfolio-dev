@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import { ThemeScript } from "@/components/blog/theme";
 import { hasLocale, htmlLang, locales } from "@/i18n/config";
 import { siteUrl } from "@/i18n/metadata";
 import "../globals.css";
@@ -18,8 +19,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
-  colorScheme: "dark",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f6f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 type Props = { children: React.ReactNode; params: Promise<{ lang: string }> };
@@ -28,9 +32,12 @@ export default async function LangLayout({ children, params }: Props) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    // suppressHydrationWarning: the blogs set `data-theme` here before hydration (src/components/blog/theme.tsx).
+    // suppressHydrationWarning: portfolio and blogs set `data-theme` here before hydration (src/components/blog/theme.tsx).
     <html lang={htmlLang[lang]} suppressHydrationWarning>
-      <body>{children}</body>
+      <body>
+        <ThemeScript />
+        {children}
+      </body>
     </html>
   );
 }

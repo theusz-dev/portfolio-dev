@@ -58,7 +58,7 @@ export function ParticleNightfall({ className, horizon = 0.64, moon = 0.555 }: {
     },
     ({ ctx, width, height, time, pointer, isSmall }) => {
       const dot = cssRgb(ctx.canvas, "--particle-rgb", "236, 232, 224");
-      const star = cssRgb(ctx.canvas, "--particle-star-rgb", "232, 228, 220");
+      const starRgb = cssRgb(ctx.canvas, "--particle-star-rgb", "232, 228, 220");
       const lightRgb = cssRgb(ctx.canvas, "--light-rgb", "255, 250, 240");
       const horizonY = height * horizon;
       const focal = Math.min(width, height * 1.6) * (isSmall ? 1.05 : 0.82);
@@ -73,7 +73,7 @@ export function ParticleNightfall({ className, horizon = 0.64, moon = 0.555 }: {
 
       for (const star of stars.current) {
         const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * 0.8 + star.phase));
-        ctx.fillStyle = `rgba(${star}, ${0.5 * twinkle})`;
+        ctx.fillStyle = `rgba(${starRgb}, ${0.5 * twinkle})`;
         ctx.fillRect(star.x * width, star.y * height, star.r, star.r);
       }
 

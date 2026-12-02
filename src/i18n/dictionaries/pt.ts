@@ -16,6 +16,10 @@ export const pt = {
     label: "Idioma",
     names: { pt: "Português", en: "English" },
   },
+  theme: {
+    toLight: "Mudar para tema claro",
+    toDark: "Mudar para tema escuro",
+  },
   sections: {
     about: "Sobre",
     experience: "Experiência",

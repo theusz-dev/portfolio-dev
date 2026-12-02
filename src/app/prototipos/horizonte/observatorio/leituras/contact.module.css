@@ -43,7 +43,7 @@
 .ghost,
 .split {
   backdrop-filter: blur(8px);
-  background: rgb(var(--bg-rgb) / 0.3);
+  background: var(--ghost-bg);
 }
 
 .ghost {
@@ -152,9 +152,7 @@
 .splitPrimary:hover,
 .splitPrimary:focus-within {
   border-color: var(--light);
-  box-shadow:
-    0 0 24px rgb(var(--light-rgb) / 0.28),
-    0 0 70px rgb(var(--light-rgb) / 0.1);
+  box-shadow: var(--primary-hover-shadow);
 }
 
 .splitPrimary .splitMain,
@@ -199,7 +197,7 @@
   border-radius: 10px;
   background: rgb(var(--frame-rgb) / 0.82);
   backdrop-filter: blur(10px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--tooltip-shadow);
   font: 400 0.7rem/1 var(--mono);
   letter-spacing: 0.1em;
   white-space: nowrap;

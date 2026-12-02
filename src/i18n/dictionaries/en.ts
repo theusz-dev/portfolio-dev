@@ -11,6 +11,10 @@ export const en: Dictionary = {
     label: "Language",
     names: { pt: "Português", en: "English" },
   },
+  theme: {
+    toLight: "Switch to light theme",
+    toDark: "Switch to dark theme",
+  },
   sections: {
     about: "About",
     experience: "Experience",

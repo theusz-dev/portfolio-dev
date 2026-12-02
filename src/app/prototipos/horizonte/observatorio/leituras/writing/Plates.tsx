@@ -105,8 +105,8 @@ export function Plates({ lang, posts, t }: WritingProps) {
                     <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.9 0 0 0 -0.42" />
                   </filter>
                   <radialGradient id={`vignette-${id}`} r=".75">
-                    <stop offset=".55" stopColor="#000" stopOpacity="0" />
-                    <stop offset="1" stopColor="#000" stopOpacity=".7" />
+                    <stop offset=".55" style={{ stopColor: "var(--plate-vignette)" }} stopOpacity="0" />
+                    <stop offset="1" style={{ stopColor: "var(--plate-vignette)", stopOpacity: "var(--plate-vignette-op)" }} />
                   </radialGradient>
                   {post.collection === "reflections" && (
                     <>

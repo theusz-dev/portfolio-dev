@@ -37,7 +37,7 @@
 }
 
 .chart::before {
-  filter: var(--image-filter);
+  filter: var(--dust-filter);
   content: "";
   position: absolute;
   z-index: -1;
@@ -128,7 +128,7 @@
 /* Dust trail drawn by ExperienceRidge: it leaves the about section's ribbon
    and curves into this column. */
 .trail {
-  filter: var(--image-filter);
+  filter: var(--dust-filter);
   position: absolute;
   z-index: -1;
   max-width: none;

@@ -339,7 +339,7 @@ export function ParticleTerrain({ className }: { className?: string }) {
         }
       }
 
-      creature.draw(ctx, view, dot, cssRgb(ctx.canvas, "--bg-rgb", "0, 0, 0"));
+      creature.draw(ctx, view, dot, cssRgb(ctx.canvas, "--frame-rgb", "0, 0, 0"));
     },
   );
 

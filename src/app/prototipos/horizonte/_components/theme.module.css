@@ -4,6 +4,7 @@
   /* Palette "Breu": true black with crisp white. */
   --bg: #000000;
   --bg-rgb: 0 0 0;
+  --bg-aura: rgba(255, 255, 255, 0.06);
   --frame: #030303;
   --frame-rgb: 3 3 3;
   --frame-hi: #0c0c0c;
@@ -29,9 +30,37 @@
   --particle-rgb: 245 245 245;
   --particle-star-rgb: 240 240 240;
   --image-filter: grayscale(1) contrast(1.05);
+  --dust-filter: grayscale(1) contrast(1.05);
   --line: rgb(var(--ink-rgb) / 0.14);
   --line-strong: rgb(var(--ink-rgb) / 0.42);
   --glow: rgb(var(--light-rgb) / 0.28);
+  --frame-border: rgba(255, 255, 255, 0.05);
+  --frame-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+  --vignette-edge: rgba(0, 0, 0, 0.55);
+  --title-glow: rgb(var(--light-rgb) / 0.28);
+  --moon-shadow:
+    0 0 18px 6px rgb(var(--light-rgb) / 0.55),
+    0 0 90px 40px rgb(var(--light-rgb) / 0.08),
+    0 0 220px 120px rgb(var(--light-rgb) / 0.04);
+  --moon-halo-opacity: 0.1;
+  --status-glow: rgb(var(--light-rgb) / 0.5);
+  --ghost-bg: rgb(var(--bg-rgb) / 0.28);
+  --primary-hover-shadow:
+    0 0 24px rgb(var(--light-rgb) / 0.28),
+    0 0 70px rgb(var(--light-rgb) / 0.1);
+  --card-shadow: none;
+  --card-shadow-hover:
+    0 24px 60px rgb(0 0 0 / 0.55),
+    0 0 0 1px rgb(var(--light-rgb) / 0.04);
+  --media-bg: #050505;
+  --media-glow: rgb(var(--light-rgb) / 0.08);
+  --stage-bg: #030303;
+  --overlay-bg: rgb(0 0 0 / 0.55);
+  --overlay-bg-hover: rgb(0 0 0 / 0.8);
+  --tooltip-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --phone-shadow: 0 18px 40px rgb(0 0 0 / 0.6);
+  --selection: rgb(255 255 255 / 0.2);
+  --hover: rgb(255 255 255 / 0.06);
   --serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
   --mono: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
   /* Running text (paragraphs, lists, quotes). Titles keep --serif. */
@@ -41,11 +70,168 @@
 
   min-height: 100vh;
   background:
-    radial-gradient(60% 40% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 70%),
+    radial-gradient(60% 40% at 50% 0%, var(--bg-aura), transparent 70%),
     var(--bg);
   color: var(--ink);
   font-family: var(--serif);
   padding: 16px;
+}
+
+.theme ::selection {
+  background: var(--selection);
+  color: var(--ink);
+}
+
+/* Real portfolio pages (.adaptive) sync with the blogs' light/dark theme; prototypes stay dark. */
+:global(html):has(.adaptive) {
+  color-scheme: dark;
+}
+
+:global(html):has(.adaptive) :global(body) {
+  background: #000000;
+  color: #fafafa;
+}
+
+@media (prefers-color-scheme: light) {
+  :global(html:not([data-theme="dark"])):has(.adaptive) {
+    color-scheme: light;
+  }
+
+  :global(html:not([data-theme="dark"])):has(.adaptive) :global(body) {
+    background: #f6f6f4;
+    color: #121214;
+  }
+
+  :global(html:not([data-theme="dark"])) .theme.adaptive {
+    --bg: #f6f6f4;
+    --bg-rgb: 246 246 244;
+    --bg-aura: transparent;
+    --frame: #f2f2ef;
+    --frame-rgb: 242 242 239;
+    --frame-hi: #ffffff;
+    --frame-lo: #eaeae5;
+    --void: #eeeeeb;
+    --panel-hi: #ffffff;
+    --panel: #f4f4f1;
+    --panel-lo: #f9f9f7;
+    --ink: #121214;
+    --ink-rgb: 18 18 20;
+    --ink-soft: #2b2c30;
+    --muted: #606168;
+    --quiet: #56575e;
+    --read-ink-soft: #26272b;
+    --read-muted: #56575e;
+    --read-quiet: #56575e;
+    --light: #0d0d10;
+    --light-rgb: 18 18 20;
+    --title-fade: #52535a;
+    --star: #1c1d21;
+    --star-glow: rgb(18 18 20 / 0.35);
+    --star-dim: #7a7b82;
+    --particle-rgb: 34 34 38;
+    --particle-star-rgb: 55 56 62;
+    --image-filter: grayscale(1) contrast(1.05);
+    --dust-filter: grayscale(1) invert(1) contrast(1.2);
+    --line: rgb(var(--ink-rgb) / 0.11);
+    --line-strong: rgb(var(--ink-rgb) / 0.28);
+    --glow: transparent;
+    --frame-border: rgb(0 0 0 / 0.08);
+    --frame-shadow:
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 24px 64px -24px rgb(0 0 0 / 0.14);
+    --vignette-edge: rgb(0 0 0 / 0.06);
+    --title-glow: rgb(var(--bg-rgb) / 0.85);
+    --moon-shadow:
+      0 0 10px 2px rgb(var(--light-rgb) / 0.22),
+      0 0 56px 22px rgb(var(--light-rgb) / 0.05);
+    --moon-halo-opacity: 0.055;
+    --status-glow: rgb(var(--light-rgb) / 0.2);
+    --ghost-bg: rgb(255 255 255 / 0.6);
+    --primary-hover-shadow: 0 10px 28px -10px rgb(0 0 0 / 0.35);
+    --card-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+    --card-shadow-hover:
+      0 2px 4px rgb(0 0 0 / 0.04),
+      0 20px 44px -20px rgb(0 0 0 / 0.18);
+    --media-bg: #eaeae5;
+    --media-glow: rgb(255 255 255 / 0.65);
+    --stage-bg: #eeeeea;
+    --overlay-bg: rgb(255 255 255 / 0.82);
+    --overlay-bg-hover: rgb(255 255 255 / 0.96);
+    --tooltip-shadow: 0 8px 28px rgb(0 0 0 / 0.14);
+    --phone-shadow: 0 12px 28px rgb(0 0 0 / 0.16);
+    --selection: rgb(18 18 20 / 0.14);
+    --hover: rgb(0 0 0 / 0.045);
+  }
+}
+
+:global(html[data-theme="light"]):has(.adaptive) {
+  color-scheme: light;
+}
+
+:global(html[data-theme="light"]):has(.adaptive) :global(body) {
+  background: #f6f6f4;
+  color: #121214;
+}
+
+:global(html[data-theme="light"]) .theme.adaptive {
+  --bg: #f6f6f4;
+  --bg-rgb: 246 246 244;
+  --bg-aura: transparent;
+  --frame: #f2f2ef;
+  --frame-rgb: 242 242 239;
+  --frame-hi: #ffffff;
+  --frame-lo: #eaeae5;
+  --void: #eeeeeb;
+  --panel-hi: #ffffff;
+  --panel: #f4f4f1;
+  --panel-lo: #f9f9f7;
+  --ink: #121214;
+  --ink-rgb: 18 18 20;
+  --ink-soft: #2b2c30;
+  --muted: #606168;
+  --quiet: #56575e;
+  --read-ink-soft: #26272b;
+  --read-muted: #56575e;
+  --read-quiet: #56575e;
+  --light: #0d0d10;
+  --light-rgb: 18 18 20;
+  --title-fade: #52535a;
+  --star: #1c1d21;
+  --star-glow: rgb(18 18 20 / 0.35);
+  --star-dim: #7a7b82;
+  --particle-rgb: 34 34 38;
+  --particle-star-rgb: 55 56 62;
+  --image-filter: grayscale(1) contrast(1.05);
+  --dust-filter: grayscale(1) invert(1) contrast(1.2);
+  --line: rgb(var(--ink-rgb) / 0.11);
+  --line-strong: rgb(var(--ink-rgb) / 0.28);
+  --glow: transparent;
+  --frame-border: rgb(0 0 0 / 0.08);
+  --frame-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 24px 64px -24px rgb(0 0 0 / 0.14);
+  --vignette-edge: rgb(0 0 0 / 0.06);
+  --title-glow: rgb(var(--bg-rgb) / 0.85);
+  --moon-shadow:
+    0 0 10px 2px rgb(var(--light-rgb) / 0.22),
+    0 0 56px 22px rgb(var(--light-rgb) / 0.05);
+  --moon-halo-opacity: 0.055;
+  --status-glow: rgb(var(--light-rgb) / 0.2);
+  --ghost-bg: rgb(255 255 255 / 0.6);
+  --primary-hover-shadow: 0 10px 28px -10px rgb(0 0 0 / 0.35);
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  --card-shadow-hover:
+    0 2px 4px rgb(0 0 0 / 0.04),
+    0 20px 44px -20px rgb(0 0 0 / 0.18);
+  --media-bg: #eaeae5;
+  --media-glow: rgb(255 255 255 / 0.65);
+  --stage-bg: #eeeeea;
+  --overlay-bg: rgb(255 255 255 / 0.82);
+  --overlay-bg-hover: rgb(255 255 255 / 0.96);
+  --tooltip-shadow: 0 8px 28px rgb(0 0 0 / 0.14);
+  --phone-shadow: 0 12px 28px rgb(0 0 0 / 0.16);
+  --selection: rgb(18 18 20 / 0.14);
+  --hover: rgb(0 0 0 / 0.045);
 }
 
 @media (max-width: 720px) {

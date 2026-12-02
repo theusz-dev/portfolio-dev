@@ -42,7 +42,7 @@ export default async function ProjectPage(props: Props) {
   const { lang, projects, index } = await findProject(props);
   return (
     <>
-      <main className={`${theme.theme} ${fontVariables} ${newsreader.variable} ${meridiano.meridiano}`}>
+      <main data-portfolio="" className={`${theme.theme} ${theme.adaptive} ${fontVariables} ${newsreader.variable} ${meridiano.meridiano}`}>
         <ProjectDetail
           lang={lang}
           project={projects[index]}
