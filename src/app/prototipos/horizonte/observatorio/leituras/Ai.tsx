@@ -57,18 +57,18 @@ const thesisPlace = "EMC/UFG · 2026";
 const memoraText = {
   pt: {
     context: "Projeto pessoal",
-    title: "Flashcards com tutor de IA",
-    text: "Um app de estudos em Flutter que transforma textos e PDFs em flashcards, funciona offline e traz um tutor de IA focado na matéria de cada deck — usando a chave de API do próprio usuário.",
+    title: "Flashcards com FSRS-6 e tutor de IA",
+    text: "App de estudos offline-first em Flutter que lê PDFs no próprio aparelho para gerar flashcards, agenda revisões com FSRS-6 e traz um tutor de IA configurável por deck — usando a chave DeepSeek do usuário, com envio opcional via Google Drive.",
   },
   en: {
     context: "Personal project",
-    title: "Flashcards with an AI tutor",
-    text: "An offline-first Flutter study app that turns texts and PDFs into flashcards and includes an AI tutor scoped to each deck's subject — running on the user's own API key.",
+    title: "Flashcards with FSRS-6 and an AI tutor",
+    text: "An offline-first Flutter study app that reads PDFs on-device to generate flashcards, schedules reviews with FSRS-6 and pairs each deck with a configurable AI tutor — running on the user's own DeepSeek key, with optional Google Drive sync.",
   },
 } satisfies Record<Locale, unknown>;
 const memoraInfo = {
   place: "Memora · 2026",
-  tools: ["DeepSeek", "Flutter", "Riverpod", "Drift"],
+  tools: ["DeepSeek", "Flutter", "FSRS-6", "Drift", "Google Drive API"],
   links: {
     demo: "https://theusz-dev.github.io/Memora/",
     github: "https://github.com/theusz-dev/Memora",

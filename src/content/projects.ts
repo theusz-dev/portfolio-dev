@@ -159,15 +159,15 @@ const portfolioHome = shot(
 const memoraScreens = [
   memoraScreen("onboarding", { pt: "Memora: tela de boas-vindas", en: "Memora: welcome screen" }),
   memoraScreen("study", {
-    pt: "Memora: sessão de estudo com repetição espaçada",
-    en: "Memora: a study session with spaced repetition",
+    pt: "Memora: sessão de estudo com repetição espaçada (FSRS-6)",
+    en: "Memora: study session with FSRS-6 spaced repetition",
   }),
   memoraScreen("generate", {
     pt: "Memora: geração de cards a partir de texto ou PDF",
     en: "Memora: generating cards from text or a PDF",
   }),
   memoraScreen("chat", { pt: "Memora: chat com o tutor de IA do deck", en: "Memora: chat with the deck's AI tutor" }),
-  memoraScreen("decks", { pt: "Memora: lista de decks", en: "Memora: list of decks" }),
+  memoraScreen("decks", { pt: "Memora: biblioteca de decks", en: "Memora: deck library" }),
 ];
 
 const lumenCover = placeholder("em-construcao", {
@@ -237,40 +237,42 @@ const projects: ProjectEntry[] = [
     id: "memora",
     title: { pt: "Memora", en: "Memora" },
     year: "2026",
-    status: { pt: "MVP publicado", en: "MVP released" },
+    status: { pt: "Em evolução", en: "Active development" },
     summary: {
-      pt: "App de flashcards offline-first com repetição espaçada e um tutor de IA que conhece o conteúdo de cada deck.",
-      en: "An offline-first flashcard app with spaced repetition and an AI tutor tailored to each deck.",
+      pt: "App de flashcards offline-first com repetição espaçada (FSRS-6), leitura local de PDFs e um tutor de IA por deck — para Android, iOS e web.",
+      en: "An offline-first flashcard app with FSRS-6 spaced repetition, on-device PDF reading and a per-deck AI tutor — for Android, iOS and the web.",
     },
     problem: {
-      pt: "Montar bons flashcards a partir de textos longos ou PDFs dá trabalho, e a maioria dos apps que usam IA exige assinatura e joga seus materiais para um servidor externo.",
-      en: "Turning long texts or PDFs into good flashcards takes hours, and most AI study apps force you into a subscription while storing your notes on their servers.",
+      pt: "Transformar apostilas e PDFs em bons flashcards toma tempo demais — e quase todo app com IA cobra assinatura, exige cadastro e manda seus materiais para servidores externos.",
+      en: "Turning study notes and PDFs into good flashcards takes hours — and most AI study apps lock you into a subscription, require an account and store your material on their servers.",
     },
     solution: {
-      pt: "Um app em Flutter onde seus dados ficam no aparelho: ele lê seus textos ou PDFs para sugerir cards, agenda as revisões offline e traz um chat com tutor de IA focado no tema do deck.",
-      en: "A Flutter app where your data stays on your device: it turns your texts or PDFs into cards, schedules offline reviews, and lets you chat with an AI tutor focused on that specific deck.",
+      pt: "Criei um app em Flutter (Android, iOS e web) onde tudo fica salvo no aparelho e as revisões seguem o algoritmo FSRS-6, com áudio no idioma do deck. Ele lê PDFs localmente para sugerir cards, traz um tutor de IA configurável com explicações salvas no card e permite montar decks na web e enviar ao celular pelo seu próprio Google Drive.",
+      en: "I built a Flutter app (Android, iOS and web) where everything stays on your device and reviews follow FSRS-6, with audio in each deck's language. It reads PDFs locally to suggest cards, pairs each deck with a configurable AI tutor and saved explanations, and lets you build decks on the web and send them to your phone through your own Google Drive.",
     },
     role: {
-      pt: "Desenhei a ideia, a arquitetura local-first, o visual do app e desenvolvi tudo em Flutter.",
-      en: "Created the concept, local-first architecture, UI design and built the Flutter app.",
+      pt: "Idealizei o produto, defini o visual e desenvolvi o aplicativo em Flutter, além da landing page.",
+      en: "Created the product, designed the UI and built the Flutter app along with its landing page.",
     },
     result: {
-      pt: "Versão inicial publicada com APK disponível no GitHub Releases, site de apresentação e código aberto.",
-      en: "First version out with an installable APK on GitHub Releases, a landing page and open-source code.",
+      pt: "Na v0.9 e em evolução rumo às lojas, com código aberto (MIT), APK no GitHub Releases, site próprio e testes cobrindo banco, FSRS-6, PDF e sincronização.",
+      en: "At v0.9 and heading to the app stores, with open-source (MIT) code, an APK on GitHub Releases, its own landing page and tests covering storage, FSRS-6, PDFs and sync.",
     },
     highlights: {
       pt: [
-        "Tudo salvo localmente no aparelho, sem exigir login nem servidor próprio",
-        "Criação de cards a partir de textos colados ou arquivos PDF",
-        "Exportação em JSON e uso da própria chave de API do usuário para a IA",
+        "Estudo 100% offline com FSRS-6, modo estudo livre e áudio (TTS) no idioma do deck",
+        "Leitura local de PDFs (em Dart puro) para gerar cards em lotes com revisão antes de salvar",
+        "Tutor de IA com 6 perfis por deck e explicações salvas no card, usando sua própria chave da DeepSeek",
+        "Envio opcional de decks da web para o celular pelo Google Drive, além de backup e importação em JSON",
       ],
       en: [
-        "Everything stored locally on the device — no login or backend server required",
-        "Generates cards directly from pasted text or PDF files",
-        "JSON backups and bring-your-own API key for AI features",
+        "100% offline study with FSRS-6, free study mode and TTS audio in each deck's language",
+        "On-device PDF reading (pure Dart) to generate cards in batches you review before saving",
+        "AI tutor with 6 profiles per deck and saved card insights, using your own DeepSeek key",
+        "Optional web-to-mobile deck transfer via Google Drive, plus JSON backup and batch import",
       ],
     },
-    stack: ["Flutter", "Dart", "Riverpod", "Drift", "DeepSeek", "TTS"],
+    stack: ["Flutter", "Drift", "FSRS-6", "DeepSeek", "Riverpod", "Google Drive API", "Dart", "TTS"],
     links: { site: "https://theusz-dev.github.io/Memora/", github: "https://github.com/theusz-dev/Memora" },
     cover: [memoraScreens[1], memoraScreens[0], memoraScreens[3]],
     gallery: memoraScreens,
