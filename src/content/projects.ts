@@ -146,6 +146,26 @@ const orbitariumGallery = [
   ),
 ];
 
+const meridianPreview = shot(
+  "/projects/meridian/visualizador.jpg",
+  {
+    pt: "Demonstração do Meridian exibindo uma foto na janela inteira, com ferramentas e miniaturas sobrepostas",
+    en: "Meridian demo showing a photo that fills the window, with floating tools and thumbnails",
+  },
+  1160,
+  726,
+);
+
+const meridianSite = shot(
+  "/projects/meridian/site.jpg",
+  {
+    pt: "Página do Meridian com a demonstração do app e um fundo azul que acompanha a foto",
+    en: "Meridian website with the app demo and a blue backdrop that follows the photo",
+  },
+  1280,
+  888,
+);
+
 const portfolioHome = shot(
   "/projects/portfolio-blog/home.png",
   {
@@ -276,6 +296,48 @@ const projects: ProjectEntry[] = [
     links: { site: "https://theusz-dev.github.io/Memora/", github: "https://github.com/theusz-dev/Memora" },
     cover: [memoraScreens[1], memoraScreens[0], memoraScreens[3]],
     gallery: memoraScreens,
+  },
+  {
+    id: "meridian",
+    title: { pt: "Meridian", en: "Meridian" },
+    year: "2026",
+    status: { pt: "Código aberto", en: "Open source" },
+    summary: {
+      pt: "Visualizador nativo para macOS que coloca a foto em primeiro plano. Navegue por pastas, compare imagens lado a lado e recorte sem alterar o original.",
+      en: "A native macOS image viewer that puts your photos first. Browse folders, compare images side by side and crop while preserving the original file.",
+    },
+    problem: {
+      pt: "Abrir uma foto por vez quebra o ritmo quando você está revisando uma pasta inteira ou comparando imagens parecidas.",
+      en: "Opening photos one at a time interrupts the flow when reviewing a folder or comparing similar images.",
+    },
+    solution: {
+      pt: "Criei um app com navegação por teclado, miniaturas e janelas independentes. Os controles flutuam sobre a foto, e o visualizador carrega mais detalhes conforme o zoom.",
+      en: "I built an app with keyboard navigation, thumbnails and independent windows. Controls float over the photo, and the viewer loads more detail as you zoom in.",
+    },
+    role: {
+      pt: "Concepção do produto, design da interface, desenvolvimento em Swift e criação do site de apresentação.",
+      en: "Product concept, interface design, Swift development and the project website.",
+    },
+    result: {
+      pt: "Aplicativo de código aberto para Apple Silicon e Intel, com uma demonstração interativa no site.",
+      en: "An open-source app for Apple Silicon and Intel Macs, with an interactive demo on its website.",
+    },
+    highlights: {
+      pt: [
+        "Navegação por pastas com miniaturas, filtro e atalhos de teclado",
+        "Janelas independentes para comparar fotos lado a lado",
+        "Recorte e rotação com exportação de uma cópia em PNG ou JPEG",
+      ],
+      en: [
+        "Folder browsing with thumbnails, filtering and keyboard shortcuts",
+        "Independent windows for side-by-side photo comparisons",
+        "Crop and rotate, then export a PNG or JPEG copy",
+      ],
+    },
+    stack: ["Swift", "AppKit", "SwiftUI", "Image I/O", "Sparkle"],
+    links: { site: "https://theusz-dev.github.io/meridian/", github: "https://github.com/theusz-dev/meridian" },
+    cover: meridianPreview,
+    gallery: [meridianPreview, meridianSite],
   },
   {
     id: "portfolio",
