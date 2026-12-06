@@ -166,6 +166,38 @@ const meridianSite = shot(
   888,
 );
 
+const pulsarCover = shot(
+  "/projects/pulsar/capa-pulsar.webp",
+  {
+    pt: "Temperatura da CPU na barra de menus do macOS, com o resumo do Pulsar aberto",
+    en: "CPU temperature in the macOS menu bar, with the Pulsar popover open",
+  },
+  1920,
+  1200,
+);
+
+const pulsarGallery = [
+  pulsarCover,
+  shot(
+    "/projects/pulsar/popover-lima.webp",
+    {
+      pt: "Resumo do Pulsar no tema Lima com temperatura, CPU, RAM, SSD e bateria",
+      en: "Pulsar popover in the Lima theme showing temperature, CPU, RAM, SSD and battery",
+    },
+    712,
+    698,
+  ),
+  shot(
+    "/projects/pulsar/tema-nevoa.webp",
+    {
+      pt: "Resumo do Pulsar no tema Névoa escuro, com fundo grafite e indicadores monocromáticos",
+      en: "Pulsar popover in the dark Névoa theme, with a graphite background and monochrome indicators",
+    },
+    712,
+    698,
+  ),
+];
+
 const portfolioHome = shot(
   "/projects/portfolio-blog/home.png",
   {
@@ -338,6 +370,48 @@ const projects: ProjectEntry[] = [
     links: { site: "https://theusz-dev.github.io/meridian/", github: "https://github.com/theusz-dev/meridian" },
     cover: meridianPreview,
     gallery: [meridianPreview, meridianSite],
+  },
+  {
+    id: "pulsar",
+    title: { pt: "Pulsar", en: "Pulsar" },
+    year: "2026",
+    status: published,
+    summary: {
+      pt: "Monitor nativo para Macs com Apple Silicon. Mostra a temperatura da CPU na barra de menus e reúne as outras métricas do sistema a um clique.",
+      en: "A native monitor for Apple Silicon Macs. See CPU temperature in the menu bar and open the rest of your system metrics with a click.",
+    },
+    problem: {
+      pt: "Meu MacBook Air M5 não tem ventoinha. Eu queria saber quando ele estava esquentando enquanto trabalhava, sem precisar deixar um painel aberto.",
+      en: "My M5 MacBook Air has no fan. I wanted to see when it was heating up during work without keeping a dashboard open.",
+    },
+    solution: {
+      pt: "Criei um app em Swift que exibe a maior leitura entre os sensores de CPU disponíveis. Um clique abre o resumo com o estado térmico do macOS, uso da CPU, memória, SSD e bateria.",
+      en: "I built a Swift app that shows the highest reading from the available CPU sensors. One click reveals macOS thermal state, CPU and memory usage, SSD space and battery status.",
+    },
+    role: {
+      pt: "Concepção do produto, design da interface e desenvolvimento nativo para macOS.",
+      en: "Product concept, interface design and native macOS development.",
+    },
+    result: {
+      pt: "Disponível pelo GitHub Releases para Macs com Apple Silicon e macOS 14 ou posterior.",
+      en: "Available through GitHub Releases for Apple Silicon Macs running macOS 14 or later.",
+    },
+    highlights: {
+      pt: [
+        "Identificação do sensor que forneceu a leitura de temperatura",
+        "Uso da CPU por núcleo, pressão de memória, espaço livre no SSD e atividade de rede",
+        "Até 15 minutos de histórico de temperatura e uso da CPU, com seis temas de interface",
+      ],
+      en: [
+        "Identifies which sensor provided the temperature reading",
+        "Per-core CPU usage, memory pressure, free SSD space and network activity",
+        "Up to 15 minutes of temperature and CPU usage history, with six interface themes",
+      ],
+    },
+    stack: ["Swift", "SwiftUI", "AppKit", "IOKit"],
+    links: { site: "https://theusz-dev.github.io/Pulsar/", github: "https://github.com/theusz-dev/Pulsar" },
+    cover: pulsarCover,
+    gallery: pulsarGallery,
   },
   {
     id: "portfolio",
