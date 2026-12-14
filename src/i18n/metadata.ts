@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { defaultLocale, href, htmlLang, locales, type Locale } from "./config";
 
-const fallbackSiteUrl = "https://portfolio-dev-lake-pi.vercel.app";
+const fallbackSiteUrl = "https://www.theusz.dev";
 
 export const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? fallbackSiteUrl);
 
