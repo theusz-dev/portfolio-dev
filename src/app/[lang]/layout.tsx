@@ -14,8 +14,6 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  // Still the redesign branch: keep it out of search engines until launch.
-  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
