@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProfile } from "@/content/portfolio";
 import { getProjects, projectIds } from "@/content/projects";
-import { hasLocale, locales } from "@/i18n/config";
-import { alternates } from "@/i18n/metadata";
+import { format, hasLocale, locales } from "@/i18n/config";
+import { authorName, pageMetadata } from "@/i18n/metadata";
+import { JsonLd, projectGraph } from "@/lib/structured-data";
+import { getDictionary } from "@/i18n/dictionaries";
 import { Firmament } from "../../../prototipos/horizonte/observatorio/leituras/ambient/Firmament";
 import { fontVariables } from "../../../prototipos/horizonte/_components/fonts";
 import theme from "../../../prototipos/horizonte/_components/theme.module.css";
@@ -31,17 +32,20 @@ async function findProject({ params }: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { lang, projects, index } = await findProject(props);
   const project = projects[index];
-  return {
-    title: `${project.title} — ${getProfile(lang).shortName}`,
+  return pageMetadata({
+    lang,
+    path: `/projects/${project.id}`,
+    title: format(getDictionary(lang).meta.project, { title: project.title, name: authorName }),
+    socialTitle: project.title,
     description: project.summary,
-    alternates: alternates(lang, `/projects/${project.id}`),
-  };
+  });
 }
 
 export default async function ProjectPage(props: Props) {
   const { lang, projects, index } = await findProject(props);
   return (
     <>
+      <JsonLd data={projectGraph(lang, projects[index])} />
       <main data-portfolio="" className={`${theme.theme} ${theme.adaptive} ${fontVariables} ${newsreader.variable} ${meridiano.meridiano}`}>
         <ProjectDetail
           lang={lang}

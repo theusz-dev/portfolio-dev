@@ -19,6 +19,7 @@ export function Footer({ lang = "pt", projectId = "projetos" }: { lang?: Locale;
     { label: t.sections.projects, href: `#${projectId}` },
     { label: t.sections.ai, href: "#ia" },
     { label: t.sections.writing, href: "#artigos" },
+    { label: t.sections.resume, href: `/${lang}/resume` },
   ];
   return (
     <footer id="contato" className={s.footer} aria-labelledby="contato-title">
@@ -59,7 +60,7 @@ export function Footer({ lang = "pt", projectId = "projetos" }: { lang?: Locale;
             <ul className={s.links}>
               {profile.social.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} target="_blank" rel="noreferrer">
+                  <a href={item.href} target="_blank" rel="me noreferrer">
                     {item.label}
                   </a>
                 </li>

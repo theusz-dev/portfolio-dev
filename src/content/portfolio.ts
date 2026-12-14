@@ -22,6 +22,8 @@ const base = {
   ],
   timezone: "UTC−3",
   company: "Umobi",
+  /** Portrait used on the resume page and in search engines' structured data. */
+  photo: { src: "/me/matheus-fernandes.jpg", width: 264, height: 330 },
 };
 
 /** Profile text per language. Both entries must have the same keys. */

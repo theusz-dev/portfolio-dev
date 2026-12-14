@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { defaultLocale, href, htmlLang, type Locale } from "@/i18n/config";
-import { siteUrl } from "@/i18n/metadata";
+import { defaultLocale, format, href, htmlLang, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { absoluteUrl, authorName, ogLocale, siteName, siteUrl } from "@/i18n/metadata";
 import type { Collection, Post } from "./posts";
 
 /** "21 de novembro de 2026" / "November 21, 2026". UTC, so server and browser agree. */
@@ -40,21 +41,27 @@ export function postAlternates(post: Post): Metadata["alternates"] {
 }
 
 /** Full metadata for a post page. */
-export function postMetadata(post: Post, siteName: string): Metadata {
+export function postMetadata(post: Post): Metadata {
+  const description = post.description;
   return {
-    title: `${post.title} — ${siteName}`,
-    description: post.description,
+    title: format(getDictionary(post.lang).meta.post, { title: post.title, name: authorName }),
+    description,
     alternates: postAlternates(post),
+    // Placeholder posts stay reachable but out of search results.
+    ...(post.noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "article",
+      siteName,
       title: post.title,
-      description: post.description,
-      locale: htmlLang[post.lang].replace("-", "_"),
+      description,
+      locale: ogLocale(post.lang),
       publishedTime: post.date,
       modifiedTime: post.updated,
+      authors: [absoluteUrl(href(post.lang))],
       tags: post.tags,
       url: href(post.lang, `/${post.collection}/${post.slug}`),
     },
+    twitter: { card: "summary_large_image", title: post.title, description, creator: "@theusdev_" },
   };
 }
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { getDictionary } from "@/i18n/dictionaries";
+import { authorName, pageMetadata } from "@/i18n/metadata";
 import { notFound } from "next/navigation";
-import { getProfile } from "@/content/portfolio";
 import { format, hasLocale } from "@/i18n/config";
 import { blogAlternates } from "@/lib/blog/metadata";
 import { getPosts } from "@/lib/blog/posts";
@@ -25,8 +26,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const lang = await langFrom(props);
   const t = strings[lang];
   return {
-    title: `${t.name} — ${getProfile(lang).shortName}`,
-    description: t.description,
+    ...pageMetadata({
+      lang,
+      path: `/${COLLECTION}`,
+      title: format(getDictionary(lang).meta.blog, { blog: t.name, name: authorName }),
+      socialTitle: t.name,
+      description: t.description,
+    }),
     alternates: blogAlternates(COLLECTION, lang, t.name),
   };
 }

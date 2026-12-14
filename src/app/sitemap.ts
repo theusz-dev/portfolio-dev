@@ -16,7 +16,7 @@ function languages(path: string, available: readonly (typeof locales)[number][] 
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
-  const pages = ["/", "/engineering", "/reflections", ...projectIds.map((id) => `/projects/${id}`)];
+  const pages = ["/", "/resume", "/engineering", "/reflections", ...projectIds.map((id) => `/projects/${id}`)];
 
   for (const path of pages) {
     for (const lang of locales) {
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const collection of collections) {
     for (const lang of locales) {
-      for (const post of getPosts(collection, lang)) {
+      for (const post of getPosts(collection, lang).filter((p) => !p.noindex)) {
         const path = `/${collection}/${post.slug}`;
         entries.push({
           url: absolute(href(lang, path)),

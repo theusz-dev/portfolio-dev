@@ -3,9 +3,14 @@ import type { Dictionary } from "./pt";
 /** Interface text in English. Same keys as `pt.ts`. */
 export const en: Dictionary = {
   meta: {
-    title: "{name} — {role}",
+    title: "{name} — Full-Stack Developer (Web & Mobile)",
+    socialTitle: "{name} — Full-Stack Developer",
     description:
-      "Portfolio of Matheus Fernandes, full-stack developer (web and mobile): projects, experience and contact.",
+      "Full-stack developer from Brazil building production Flutter apps and web systems with React, Next.js, TypeScript and Laravel. Open to fully remote roles.",
+    project: "{title} — a project by {name}",
+    blog: "{blog} — {name}'s blog",
+    post: "{title} — {name}",
+    og: { portfolio: "Portfolio", project: "Project", by: "A project by {name}" },
   },
   language: {
     label: "Language",
@@ -23,6 +28,7 @@ export const en: Dictionary = {
     ai: "AI",
     writing: "Writing",
     contact: "Contact",
+    resume: "Resume",
   },
   hero: {
     navLabel: "Sections",

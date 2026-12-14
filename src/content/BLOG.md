@@ -42,6 +42,7 @@ const código = "com destaque de sintaxe";
 | `updated` | no | `YYYY-MM-DD`, shown as "Atualizado em" |
 | `tags` | no | `[a, b]` |
 | `draft` | no | `true` = visible in `npm run dev` (marked "Rascunho"), left out of the build |
+| `noindex` | no | `true` = published, but kept out of Google and the sitemap (use for placeholder text) |
 
 Images go in `public/blog/<engineering|reflections>/` and are referenced from `/blog/...`.
 Reading time is calculated automatically.

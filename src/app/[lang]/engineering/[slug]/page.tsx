@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProfile } from "@/content/portfolio";
 import { format, hasLocale, href } from "@/i18n/config";
 import { formatDate, postMetadata } from "@/lib/blog/metadata";
+import { JsonLd, postGraph } from "@/lib/structured-data";
 import { adjacentPosts, getPost, loadPostContent, postParams } from "@/lib/blog/posts";
 import { BlogFooter } from "../_components/BlogFooter";
 import { BlogHeader } from "../_components/BlogHeader";
@@ -34,7 +34,7 @@ async function findPost({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const post = await findPost(props);
-  return postMetadata(post, getProfile(post.lang).shortName);
+  return postMetadata(post);
 }
 
 /**
@@ -50,6 +50,7 @@ export default async function EngineeringPost(props: Props) {
 
   return (
     <>
+      <JsonLd data={postGraph(post, t.name)} />
       <BlogHeader lang={lang} languages={post.languages} />
       <main className={styles.main}>
         <div className={styles.hero}>

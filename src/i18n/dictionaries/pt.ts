@@ -8,9 +8,14 @@
  */
 export const pt = {
   meta: {
-    title: "{name} — {role}",
+    title: "{name} — Desenvolvedor Full Stack Web e Mobile",
+    socialTitle: "{name} — Desenvolvedor Full Stack",
     description:
-      "Portfólio de Matheus Fernandes, desenvolvedor full stack (web e mobile): projetos, experiência e contato.",
+      "Desenvolvedor full stack de Goiânia (GO): apps Flutter e sistemas web com React, Next.js, TypeScript e Laravel em produção. Disponível para vagas remotas.",
+    project: "{title} — projeto de {name}",
+    blog: "{blog} — blog de {name}",
+    post: "{title} — {name}",
+    og: { portfolio: "Portfólio", project: "Projeto", by: "Projeto de {name}" },
   },
   language: {
     label: "Idioma",
@@ -28,6 +33,7 @@ export const pt = {
     ai: "IA",
     writing: "Escrita",
     contact: "Contato",
+    resume: "Currículo",
   },
   hero: {
     navLabel: "Seções",

@@ -18,6 +18,7 @@ import { locales, type Locale } from "@/i18n/config";
  *   updated: YYYY-MM-DD      (optional)
  *   tags: [a, b]             (optional)
  *   draft: true              (optional; shown in `next dev`, left out of builds)
+ *   noindex: true            (optional; published, but kept out of search engines and the sitemap)
  */
 export const collections = ["engineering", "reflections"] as const;
 export type Collection = (typeof collections)[number];
@@ -33,6 +34,8 @@ export type Post = {
   updated?: string;
   tags: string[];
   draft: boolean;
+  /** Published but kept out of search results (placeholder text, for example). */
+  noindex: boolean;
   readingMinutes: number;
   /** Languages this post exists in (always includes `lang`). */
   languages: Locale[];
@@ -83,6 +86,7 @@ function readPost(collection: Collection, lang: Locale, slug: string): Post {
     updated: data.updated == null ? undefined : isoDate(data.updated, "updated", file),
     tags: tags.map(String),
     draft: data.draft === true,
+    noindex: data.noindex === true,
     readingMinutes: Math.max(1, Math.round(words / 220)),
     languages: locales.filter((other) => fs.existsSync(path.join(dirOf(collection, other), `${slug}.mdx`))),
   };

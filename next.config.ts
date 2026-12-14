@@ -9,10 +9,6 @@ const nextConfig: NextConfig = {
     const oldTechPosts = "building-rag-pipeline|hidden-transmission|nextjs-performance-tips";
     const oldReflections = "loneliness-of-learning-ai|on-building-in-public";
     return [
-      // The resume page became a PDF.
-      { source: `${lang}/resume`, destination: "/resume.pdf", permanent: true },
-      { source: "/resume", destination: "/resume.pdf", permanent: true },
-
       // Projects whose id changed or that left the portfolio.
       { source: `${lang}/projects/portfolio-blog`, destination: "/:lang/projects/portfolio", permanent: true },
       { source: `${lang}/projects/sistemas-cett-ufg`, destination: "/:lang/projects/cett-ufg", permanent: true },

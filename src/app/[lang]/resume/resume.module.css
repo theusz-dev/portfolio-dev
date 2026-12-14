@@ -1,0 +1,114 @@
+/* Resume page. Layout, top bar, facts card and chips come from the project page. */
+
+.intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(18px, 3vw, 36px);
+}
+.photo {
+  width: clamp(92px, 11vw, 140px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  /* Same treatment as the site's other images (monochrome in the dark theme). */
+  filter: var(--image-filter, none);
+}
+@media (max-width: 560px) {
+  .intro { grid-template-columns: 1fr; align-items: start; }
+}
+
+.section + .section { margin-top: clamp(40px, 5vw, 64px); }
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font: 400 .74rem/1.4 var(--mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.heading span { color: var(--muted); }
+
+.item {
+  padding: clamp(20px, 2.4vw, 28px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.itemHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+}
+.itemHead h3 {
+  font: 400 clamp(1.45rem, 2.2vw, 1.9rem)/1.15 var(--serif);
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.itemHead h3 span { color: var(--muted); }
+
+.when {
+  font: 400 .7rem/1.5 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.points {
+  display: grid;
+  gap: 10px;
+  max-width: 64ch;
+  margin: 14px 0 16px;
+}
+.points li,
+.summary {
+  font: var(--text-weight) clamp(1.08rem, 1.3vw, 1.2rem)/1.55 var(--text);
+  font-size-adjust: var(--text-adjust);
+  color: var(--ink-soft);
+}
+.points li {
+  position: relative;
+  padding-left: 18px;
+}
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .72em;
+  width: 8px;
+  height: 1px;
+  background: var(--line-strong);
+}
+.summary {
+  max-width: 64ch;
+  margin-top: 10px;
+}
+
+.projectLink {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: .18em;
+  transition: text-decoration-color .3s ease;
+}
+.projectLink:hover { text-decoration-color: var(--ink); }
+
+.skillGroup + .skillGroup { margin-top: 18px; }
+.skillTitle {
+  margin: 12px 0 8px;
+  font: 400 .66rem/1.4 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media print {
+  .item { break-inside: avoid; }
+}

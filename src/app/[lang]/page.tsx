@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProfile } from "@/content/portfolio";
 import { format, hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { alternates } from "@/i18n/metadata";
+import { authorName, pageMetadata } from "@/i18n/metadata";
+import { JsonLd, homeGraph } from "@/lib/structured-data";
 import { HorizonteHero } from "../prototipos/horizonte/_components/HorizonteHero";
 import { Firmament } from "../prototipos/horizonte/observatorio/leituras/ambient/Firmament";
 import { fontVariables } from "../prototipos/horizonte/_components/fonts";
@@ -28,20 +28,23 @@ async function langFrom({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const lang = await langFrom(props);
-  const profile = getProfile(lang);
   const t = getDictionary(lang);
-  return {
-    title: format(t.meta.title, { name: profile.shortName, role: profile.role }),
+  return pageMetadata({
+    lang,
+    type: "profile",
+    title: format(t.meta.title, { name: authorName }),
+    socialTitle: format(t.meta.socialTitle, { name: authorName }),
     description: t.meta.description,
-    alternates: alternates(lang),
-  };
+  });
 }
 
 /** The chosen design (Horizonte · Observatório · Carta celeste · Meridiano). */
 export default async function Home(props: Props) {
   const lang = await langFrom(props);
+  const t = getDictionary(lang);
   return (
     <>
+      <JsonLd data={homeGraph(lang, format(t.meta.title, { name: authorName }), t.meta.description)} />
       <main data-portfolio="" className={`${theme.theme} ${theme.adaptive} ${fontVariables} ${newsreader.variable} ${meridiano.meridiano}`}>
         <HorizonteHero
           lang={lang}
