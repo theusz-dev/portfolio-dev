@@ -2,7 +2,16 @@
 
 import { useEffect, useRef } from "react";
 import { cssRgb } from "./cssRgb";
-import { SandWorm, WORM_KINDS, type WormKind } from "./sandWorm";
+import {
+  beginDuneEvents,
+  drawDuneFront,
+  drawDuneSky,
+  DUNE_EVENT_IDS,
+  duneShake,
+  pinDuneEvent,
+  shadeDune,
+  shiftStar,
+} from "./duneEvents";
 import { useCanvasLoop } from "./useCanvasLoop";
 
 type Point = { u: number; z: number; jx: number; seed: number };
@@ -62,9 +71,10 @@ export function terrainHeight(x: number, z: number, travel: number) {
   return amp * (0.6 * crest * crest + 0.28 * roll + 0.12 * grain);
 }
 
-function wormFromUrl(): WormKind | null {
-  const value = new URLSearchParams(window.location.search).get("verme");
-  return WORM_KINDS.includes(value as WormKind) ? (value as WormKind) : null;
+/** `?evento=<id>` pins one of the sky events (it then repeats). */
+function eventFromUrl(): string | null {
+  const value = new URLSearchParams(window.location.search).get("evento");
+  return value && DUNE_EVENT_IDS.includes(value) ? value : null;
 }
 
 function effectFromUrl(): DuneEffect {
@@ -74,7 +84,8 @@ function effectFromUrl(): DuneEffect {
 
 /**
  * A field of dust-like particles shaped into slow, rolling dunes, with one
- * ambient effect on top (picked with `?efeito=` while we compare them).
+ * ambient effect on top (picked with `?efeito=` while we compare them) and,
+ * now and then, one of the sky events from `duneEvents`.
  */
 export function ParticleTerrain({ className }: { className?: string }) {
   const points = useRef<Point[]>([]);
@@ -95,7 +106,6 @@ export function ParticleTerrain({ className }: { className?: string }) {
   const traces = useRef<Trace[]>([]);
   const lastMove = useRef(-Infinity);
   const clock = useRef(0);
-  const worm = useRef<SandWorm | null>(null);
 
   const canvasRef = useCanvasLoop(
     ({ width, height, isSmall }) => {
@@ -173,14 +183,28 @@ export function ParticleTerrain({ className }: { className?: string }) {
       const sway = pointer.x * 0.8;
       const travel = time * 0.55;
       const cx = width / 2;
-      const ground = (x: number, z: number) => terrainHeight(x + sway, z, travel);
 
-      // The creature lives under every effect; `?verme=` pins one behaviour.
-      worm.current ??= new SandWorm(wormFromUrl());
-      const creature = worm.current;
-      const view = { width, height, cx, horizon, focal, camY, sway, time, isSmall, ground };
-      creature.update(view);
-      const burrowing = creature.burrowing;
+      // The sky events live under every effect (one at a time, at random).
+      const live = beginDuneEvents({
+        ctx,
+        width,
+        height,
+        isSmall,
+        time,
+        cx,
+        horizon,
+        focal,
+        camY,
+        sway,
+        travel,
+        ink: dot,
+        paper: cssRgb(ctx.canvas, "--frame-rgb", "0, 0, 0"),
+        terrain: terrainHeight,
+        stars: () => stars.current.map((s) => ({ x: s.x * width, y: s.y * height, alpha: s.alpha })),
+      });
+      ctx.save();
+      const shake = live ? duneShake() : 0;
+      if (shake > 0.05) ctx.translate(noise(time * 22) * shake, noise(time * 22 + 50) * shake * 0.7);
 
       // --- Sky ---------------------------------------------------------------
       const { poleY, rMin, rMax, span } = sky.current;
@@ -220,12 +244,18 @@ export function ParticleTerrain({ className }: { className?: string }) {
         if (x < -2 || x > width + 2 || y < -2) continue;
         const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * s.speed + s.phase));
         const boost = lit?.get(i) ?? 0;
-        ctx.fillStyle = `rgba(${starRgb}, ${Math.min(1, s.alpha * twinkle + boost)})`;
+        const shift = live ? shiftStar(x, y, s.r, s.alpha) : null;
+        const alpha = Math.min(1, (s.alpha * twinkle + boost) * (shift ? shift.a : 1));
+        if (alpha < 0.01) continue;
+        ctx.fillStyle = `rgba(${starRgb}, ${alpha})`;
         const r = s.r + boost * 0.9;
-        ctx.fillRect(x - (r - s.r) / 2, y - (r - s.r) / 2, r, r);
+        const sx = x + (shift ? shift.ox : 0);
+        const sy = y + (shift ? shift.oy : 0);
+        ctx.fillRect(sx - (r - s.r) / 2, sy - (r - s.r) / 2, r, r);
       }
       if (lit) drawConstellations(ctx, width, height, time, starRgb);
       drawMeteor(ctx, width, height, time, starRgb);
+      if (live) drawDuneSky();
 
       // --- Effect state ------------------------------------------------------
       const rippleList = ripples.current;
@@ -243,7 +273,6 @@ export function ParticleTerrain({ className }: { className?: string }) {
           nextRipple.current = time + 5 + Math.random() * 3;
         }
       }
-      for (const r of creature.ripples.splice(0)) rippleList.push({ ...r, start: time });
       for (let i = rippleList.length - 1; i >= 0; i--) {
         if (time - rippleList[i].start > RIPPLE_LIFE) rippleList.splice(i, 1);
       }
@@ -277,12 +306,25 @@ export function ParticleTerrain({ className }: { className?: string }) {
       for (const p of points.current) {
         const halfSpan = ((width / 2) * p.z) / focal;
         const x = (p.u + p.jx) * halfSpan * 2.3;
-        const lift = burrowing ? creature.terrainLift(x, p.z, time) : 0;
-        const h = terrainHeight(x + sway, p.z, travel) + lift;
+        let h = terrainHeight(x + sway, p.z, travel);
         let sx = cx + ((x - sway * 0.15) * focal) / p.z;
         if (sx < -2 || sx > width + 2) continue;
-        let sy = horizon + (((camY - h) * focal) / p.z) * 0.55;
-        let glow = lift * 0.6;
+        const scale = (focal / p.z) * 0.55;
+        let sy = horizon + (camY - h) * scale;
+        let glow = 0;
+        let fade = 1;
+        let grow = 1;
+        if (live) {
+          // The event may lift, bend, light or fade the sand, and needs to
+          // know where the nearer dunes are to hide behind them.
+          const shaded = shadeDune(p, x, h, sx, sy, scale);
+          h = shaded.h;
+          sx = shaded.sx;
+          sy = shaded.sy;
+          glow = shaded.glow;
+          fade = shaded.alpha;
+          grow = shaded.size;
+        }
 
         if (rippleList.length) {
           for (const r of rippleList) {
@@ -323,10 +365,11 @@ export function ParticleTerrain({ className }: { className?: string }) {
         const fog = Math.min(1, depth * 1.35);
         const crest = Math.min(1, h / 4);
         const light =
-          0.12 + 0.6 * fog * (0.55 + 0.45 * crest) + 0.28 * p.seed * fog + Math.min(0.6, glow) * (0.5 + 0.5 * p.seed);
+          (0.12 + 0.6 * fog * (0.55 + 0.45 * crest) + 0.28 * p.seed * fog + Math.min(0.75, glow) * (0.5 + 0.5 * p.seed)) *
+          fade;
         const bucket = Math.min(BUCKETS - 1, Math.floor(light * BUCKETS));
         // Disturbed grains catch more light and read slightly larger.
-        const size = Math.max(0.6, Math.min(2.1, 2.4 / Math.sqrt(p.z))) * (1 + Math.min(1, glow) * 0.9);
+        const size = Math.max(0.6, Math.min(2.1, 2.4 / Math.sqrt(p.z))) * (1 + Math.min(1, glow) * 0.9) * grow;
         lists[bucket].push(sx, sy, size);
       }
 
@@ -339,7 +382,8 @@ export function ParticleTerrain({ className }: { className?: string }) {
         }
       }
 
-      creature.draw(ctx, view, dot, cssRgb(ctx.canvas, "--frame-rgb", "0, 0, 0"));
+      if (live) drawDuneFront();
+      ctx.restore();
     },
   );
 
@@ -459,6 +503,7 @@ export function ParticleTerrain({ className }: { className?: string }) {
   // Effect choice, taps and cursor trail.
   useEffect(() => {
     effect.current = effectFromUrl();
+    pinDuneEvent(eventFromUrl());
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -570,4 +615,16 @@ function buildConstellation(
     }
   }
   return null;
+}
+
+/** Smooth value noise in -1..1, for the camera shake. */
+function noise(x: number) {
+  const hash = (i: number) => {
+    const v = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  const i = Math.floor(x);
+  const f = x - i;
+  const u = f * f * (3 - 2 * f);
+  return (hash(i) + (hash(i + 1) - hash(i)) * u) * 2 - 1;
 }
