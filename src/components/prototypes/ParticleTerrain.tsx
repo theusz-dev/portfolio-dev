@@ -200,7 +200,6 @@ export function ParticleTerrain({ className }: { className?: string }) {
         ink: dot,
         paper: cssRgb(ctx.canvas, "--frame-rgb", "0, 0, 0"),
         terrain: terrainHeight,
-        stars: () => stars.current.map((s) => ({ x: s.x * width, y: s.y * height, alpha: s.alpha })),
       });
       ctx.save();
       const shake = live ? duneShake() : 0;
