@@ -12,6 +12,7 @@ import {
   shadeDune,
   shiftStar,
 } from "./duneEvents";
+import { createRingedPlanet, drawRingedPlanet, type RingedPlanetState } from "./RingedPlanet";
 import { useCanvasLoop } from "./useCanvasLoop";
 
 type Point = { u: number; z: number; jx: number; seed: number };
@@ -92,6 +93,7 @@ export function ParticleTerrain({ className }: { className?: string }) {
   const stars = useRef<Star[]>([]);
   const buckets = useRef<number[][]>([]);
   const sky = useRef<Sky>({ poleY: 0, rMin: 1, rMax: 1, span: 1 });
+  const planet = useRef<RingedPlanetState | null>(null);
   const meteor = useRef<Meteor | null>(null);
   const nextMeteor = useRef(9);
   const effect = useRef<DuneEffect>("ondas");
@@ -168,6 +170,7 @@ export function ParticleTerrain({ className }: { className?: string }) {
         });
       }
       stars.current = field;
+      planet.current = createRingedPlanet(isSmall);
       buckets.current = Array.from({ length: BUCKETS }, () => []);
       figures.current = [];
       traces.current = [];
@@ -177,6 +180,7 @@ export function ParticleTerrain({ className }: { className?: string }) {
       const mode = effect.current;
       const dot = cssRgb(ctx.canvas, "--particle-rgb", "236, 232, 224");
       const starRgb = cssRgb(ctx.canvas, "--particle-star-rgb", "232, 228, 220");
+      const paper = cssRgb(ctx.canvas, "--frame-rgb", "0, 0, 0");
       const horizon = height * (isSmall ? 0.66 : 0.62);
       const focal = Math.min(width, height * 1.6) * (isSmall ? 1.05 : 0.82);
       const camY = 1.55 + pointer.y * 0.12;
@@ -198,7 +202,7 @@ export function ParticleTerrain({ className }: { className?: string }) {
         sway,
         travel,
         ink: dot,
-        paper: cssRgb(ctx.canvas, "--frame-rgb", "0, 0, 0"),
+        paper,
         terrain: terrainHeight,
       });
       ctx.save();
@@ -251,6 +255,25 @@ export function ParticleTerrain({ className }: { className?: string }) {
         const sx = x + (shift ? shift.ox : 0);
         const sy = y + (shift ? shift.oy : 0);
         ctx.fillRect(sx - (r - s.r) / 2, sy - (r - s.r) / 2, r, r);
+      }
+      if (planet.current) {
+        drawRingedPlanet(planet.current, {
+          ctx,
+          width,
+          height,
+          isSmall,
+          time,
+          pointer,
+          cx,
+          horizon,
+          focal,
+          camY,
+          sway,
+          travel,
+          ink: dot,
+          paper,
+          terrain: terrainHeight,
+        });
       }
       if (lit) drawConstellations(ctx, width, height, time, starRgb);
       drawMeteor(ctx, width, height, time, starRgb);
